@@ -9,7 +9,7 @@ interface ThemeSwitcherProps {
 }
 
 const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ theme, setTheme }) => {
-  const themes: { name: Theme, icon: React.ElementType, description: string }[] = [
+  const themes: { name: Theme, icon: typeof Sun, description: string }[] = [
     { name: 'light', icon: Sun, description: 'Modo claro - Ideal para uso durante el día con buena iluminación' },
     { name: 'dark', icon: Moon, description: 'Modo oscuro - Reduce la fatiga visual en ambientes con poca luz' },
     { name: 'system', icon: Monitor, description: 'Automático - Se adapta a la configuración de tu sistema operativo' },
@@ -28,6 +28,8 @@ const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ theme, setTheme }) => {
             position="bottom"
           >
             <button 
+              aria-label={t.description}
+              aria-pressed={theme === t.name}
               onClick={() => setTheme(t.name)} 
               className={`p-2 rounded-full transition-colors ${
                 theme === t.name 

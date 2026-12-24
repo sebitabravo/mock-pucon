@@ -1,13 +1,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 
-// Tipos locales (temporalmente hasta que se refactorice)
-type MetricDataPoint = {
-  time: Date;
-  station1: number;
-  station2: number;
-};
-type MetricType = 'flujo' | 'nivel' | 'caudal' | 'velocidad';
-type TimeRange = '1h' | '6h' | '24h' | '30m';
+import type { MetricDataPoint, MetricType, TimeRange } from '../types';
+import { VISUAL_CONFIG } from '../config/constants';
 
 // Hook para debounce
 export const useDebounce = <T>(value: T, delay: number): T => {
@@ -70,7 +64,7 @@ const generateFullDayData = (): MetricDataPoint[] => {
 export const useOptimizedData = () => {
   const [fullData, setFullData] = useState<MetricDataPoint[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const lastUpdateRef = useRef<number>(0);
 
   // Cargar datos iniciales
@@ -117,14 +111,17 @@ export const useOptimizedData = () => {
 };
 
 // Hook optimizado para datos de gráficos con memoización
-export const useOptimizedChartData = (fullData: MetricDataPoint[], timeRange: TimeRange, isLoading: boolean) => {
+export const useOptimizedChartData = (fullData: MetricDataPoint[], timeRange: TimeRange, isLoading: boolean, metric: MetricType) => {
   return useMemo(() => {
     if (isLoading || fullData.length === 0) return [];
     const now = new Date();
     const minutesAgo = { '30m': 30, '1h': 60, '6h': 360, '24h': 1440 }[timeRange];
     const filterDate = new Date(now.getTime() - minutesAgo * 60000);
-    return fullData.filter(d => d.time > filterDate);
-  }, [fullData, timeRange, isLoading]);
+    const scale = VISUAL_CONFIG.multipliers[metric];
+    return fullData.filter(d => d.time > filterDate).map(d => ({
+      time: d.time, station1: d.station1 * scale.station1, station2: d.station2 * scale.station2
+    }));
+  }, [fullData, timeRange, isLoading, metric]);
 };
 
 // Hook optimizado para datos más recientes
@@ -151,13 +148,7 @@ export const useOptimizedSparklineData = (fullData: MetricDataPoint[], selectedM
     if (isLoading || fullData.length === 0) return { station1: [], station2: [] };
 
     const recentData = fullData.slice(-20);
-    const multipliers = {
-      flujo: { station1: 1.2, station2: 1.1 },
-      nivel: { station1: 1/50, station2: 1/48 },
-      caudal: { station1: 15, station2: 14 },
-      velocidad: { station1: 1/60, station2: 1/58 },
-    };
-
+    const { multipliers } = VISUAL_CONFIG;
     return {
       station1: recentData.map(d => ({
         value: d.station1 * multipliers[selectedMetric].station1,

@@ -1,24 +1,10 @@
+import { itemVariants } from '../../config/motion';
 import React from 'react';
 import { motion } from 'framer-motion';
 import CountUp from 'react-countup';
 import CustomTooltip from './CustomTooltip';
 import Sparkline from './Sparkline';
 import type { MetricCardProps } from '../../types';
-
-const itemVariants = {
-  hidden: {
-    opacity: 0,
-    y: 20
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut"
-    }
-  }
-};
 
 const MetricCard: React.FC<MetricCardProps> = ({
   icon: Icon,

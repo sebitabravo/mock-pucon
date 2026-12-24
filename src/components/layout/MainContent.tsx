@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { useDashboard } from '../../contexts/DashboardContext';
+import { useDashboard } from '../../contexts/useDashboard';
 import { useOptimizedData, useOptimizedChartData, useOptimizedLatestData, useOptimizedMetrics, useOptimizedSparklineData, useOptimizedTemperatureData } from '../../hooks/useOptimizedData';
 import DashboardGrid from '../dashboard/DashboardGrid';
 import { LazyReportsPanel, LazyRioClaroStationsMap, LazyFullscreenChartModal } from './LazyComponents';
@@ -8,12 +8,19 @@ import { TEXTOS_INTERFACE } from '../../config/constants';
 import { getMetricIcon } from '../../utils/metricUtils';
 
 const MainContent: React.FC = () => {
-  const { state, dispatch, getMetrics } = useDashboard();
+  const { state, dispatch } = useDashboard();
   const { showReportsPanel, selectedMetric, timeRange, isFullscreen } = state;
+
+  const panelRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (showReportsPanel) panel?.showModal();
+    else panel?.close();
+  }, [showReportsPanel]);
 
   // Hooks optimizados para datos
   const { fullData, isLoading } = useOptimizedData();
-  const chartData = useOptimizedChartData(fullData, timeRange, isLoading);
+  const chartData = useOptimizedChartData(fullData, timeRange, isLoading, selectedMetric);
   const latestData = useOptimizedLatestData(fullData, isLoading);
   const metrics = useOptimizedMetrics(latestData);
   const sparklineData = useOptimizedSparklineData(fullData, selectedMetric, isLoading);
@@ -30,45 +37,26 @@ const MainContent: React.FC = () => {
   return (
     <>
       {/* Panel de Reportes */}
-      {showReportsPanel && (
-        <>
-          {/* Panel móvil */}
-          <div 
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden" 
+      <dialog
+        ref={panelRef}
+        aria-label="Reportes"
+        onCancel={() => dispatch({ type: 'TOGGLE_REPORTS' })}
+        onClick={event => {
+          if (event.target === event.currentTarget) dispatch({ type: 'TOGGLE_REPORTS' });
+        }}
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-96 max-w-full overflow-y-auto bg-white dark:bg-slate-900 shadow-xl backdrop:bg-black/50"
+      >
+        <div className="sticky top-0 z-10 flex justify-end bg-white dark:bg-slate-900">
+          <button
+            aria-label="Cerrar reportes"
+            className="px-4 py-2 text-gray-600 dark:text-slate-300"
             onClick={() => dispatch({ type: 'TOGGLE_REPORTS' })}
           >
-            <div 
-              className="absolute right-0 top-0 h-full w-80 bg-white dark:bg-slate-900 shadow-2xl overflow-y-auto" 
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="p-4 border-b border-gray-200 dark:border-slate-700">
-                <button
-                  onClick={() => dispatch({ type: 'TOGGLE_REPORTS' })}
-                  className="float-right text-gray-500 hover:text-gray-700 dark:text-slate-400 dark:hover:text-slate-200"
-                >
-                  ✕
-                </button>
-              </div>
-              <LazyReportsPanel />
-            </div>
-          </div>
-          
-          {/* Panel desktop */}
-          <div className="hidden lg:block fixed right-4 top-4 bottom-4 w-80 z-30">
-            <div className="h-full bg-white dark:bg-slate-900 shadow-2xl rounded-lg overflow-y-auto">
-              <div className="p-4 border-b border-gray-200 dark:border-slate-700">
-                <button
-                  onClick={() => dispatch({ type: 'TOGGLE_REPORTS' })}
-                  className="float-right text-gray-500 hover:text-gray-700 dark:text-slate-400 dark:hover:text-slate-200"
-                >
-                  ✕
-                </button>
-              </div>
-              <LazyReportsPanel />
-            </div>
-          </div>
-        </>
-      )}
+            ✕
+          </button>
+        </div>
+        {showReportsPanel && <LazyReportsPanel />}
+      </dialog>
 
       <DashboardGrid
         isLoading={isLoading}

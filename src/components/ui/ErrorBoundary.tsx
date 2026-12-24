@@ -45,7 +45,7 @@ class ErrorBoundary extends Component<Props, State> {
             <p className="text-gray-600 dark:text-slate-400 mb-6">
               Ocurrió un error inesperado. Por favor, recarga la página o inténtalo de nuevo.
             </p>
-            {process.env.NODE_ENV === 'development' && this.state.error && (
+            {import.meta.env.DEV && this.state.error && (
               <details className="text-left mb-4 p-3 bg-gray-100 dark:bg-slate-700 rounded text-sm">
                 <summary className="cursor-pointer font-medium text-red-600 dark:text-red-400">
                   Detalles del error (desarrollo)

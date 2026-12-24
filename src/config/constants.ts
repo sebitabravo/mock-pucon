@@ -3,7 +3,7 @@
 
 export const APP_CONFIG = {
   name: 'Sensorificación Río Claro - Pucón',
-  description: 'Dashboard de monitoreo en tiempo real',
+  description: 'Prototipo con datos y alertas simulados',
   version: '2.0.0',
   updateInterval: 3000, // 3 segundos
 } as const;
@@ -44,7 +44,7 @@ export const TIME_RANGES = {
 export const TEXTOS_INTERFACE = {
   dashboard: {
     titulo: 'Sensorificación Río Claro - Pucón',
-    subtitulo: 'Dashboard de monitoreo en tiempo real',
+    subtitulo: 'Prototipo con datos y alertas simulados',
     estadoSistema: 'Todos los sensores operativos',
   },
   metricas: {
