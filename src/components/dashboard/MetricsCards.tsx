@@ -1,3 +1,4 @@
+import { metricVariants } from '../../config/motion';
 import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import { LucideIcon } from 'lucide-react';
@@ -17,22 +18,6 @@ interface MetricCardProps {
   isLoading?: boolean;
 }
 
-// Variantes de animación
-const itemVariants = {
-  hidden: {
-    opacity: 0,
-    y: 20
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.25, 0.46, 0.45, 0.94]
-    }
-  }
-};
-
 const MetricCard: React.FC<MetricCardProps> = memo(({ 
   icon: Icon, 
   title, 
@@ -48,7 +33,7 @@ const MetricCard: React.FC<MetricCardProps> = memo(({
   if (isLoading) {
     return (
       <motion.div
-        variants={itemVariants}
+        variants={metricVariants}
         className="bg-white dark:bg-slate-800/50 backdrop-blur-sm p-4 rounded-2xl shadow-lg border border-gray-200 dark:border-slate-700/50 flex flex-col justify-center items-center text-center animate-pulse"
       >
         <div className="w-5 h-5 bg-gray-300 dark:bg-slate-600 rounded mb-2"></div>
@@ -61,7 +46,7 @@ const MetricCard: React.FC<MetricCardProps> = memo(({
 
   return (
     <motion.div
-      variants={itemVariants}
+      variants={metricVariants}
       className="bg-white dark:bg-slate-800/50 backdrop-blur-sm p-4 rounded-2xl shadow-lg border border-gray-200 dark:border-slate-700/50 flex flex-col justify-center items-center text-center group hover:shadow-xl transition-shadow duration-300"
     >
       <div className="w-full">

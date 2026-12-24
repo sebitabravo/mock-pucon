@@ -1,10 +1,10 @@
 # 🌊 Sensorificación del Río Claro - Pucón
 
-Dashboard de monitoreo hidrológico en tiempo real para el Río Claro en Pucón, Chile.
+Prototipo educativo del Río Claro en Pucón, Chile. Las lecturas y los avisos son simulados. Para consultar el trabajo original, visita [leftra123/mock-pucon](https://github.com/leftra123/mock-pucon).
 
 ## 🚀 Características
 
-- **Monitoreo en tiempo real** de variables hidrológicas
+- **Simulación** de variables hidrológicas
 - **4 tipos de métricas**: Flujo, Nivel, Caudal y Velocidad
 - **Visualizaciones especializadas** según el tipo de variable
 - **Tooltips informativos** con explicaciones técnicas
@@ -16,20 +16,20 @@ Dashboard de monitoreo hidrológico en tiempo real para el Río Claro en Pucón,
 
 ## 📋 Requisitos Previos
 
-- **Node.js** (versión 16 o superior)
+- **Node.js** (versión 22.14 o superior)
 - **npm** o **yarn**
 
 ## ⚡ Instalación y Ejecución
 
 ### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/leftra123/mock-pucon.git
+git clone https://github.com/sebitabravo/mock-pucon.git
 cd mock-pucon
 ```
 
 ### 2. Instalar dependencias
 ```bash
-npm install
+npm ci
 ```
 
 ### 3. Ejecutar en modo desarrollo
@@ -50,6 +50,8 @@ http://localhost:5173
 | `npm run build` | Construye la aplicación para producción |
 | `npm run preview` | Previsualiza la build de producción |
 | `npm run lint` | Ejecuta el linter de código |
+| `npm test` | Comprueba las fechas, las estadísticas y el CSV |
+| `npm run typecheck` | Comprueba los tipos |
 
 ## 📊 Variables Monitoreadas
 
@@ -113,7 +115,9 @@ src/
 
 ## 📈 Datos Simulados
 
-El dashboard utiliza datos simulados que:
+Los reportes en PDF, Excel y CSV contienen series diarias simuladas. Elige entre uno y 366 días. Las cifras se repiten si eliges las mismas fechas en distintos formatos. El resumen calcula por estación el mínimo, promedio y máximo de las filas exportadas. La gráfica interactiva del tablero genera su propia serie de ejemplo.
+
+Los datos del tablero tienen estas características.
 - Se actualizan cada **3 segundos**
 - Simulan **variaciones naturales** del río
 - Incluyen **2 estaciones** de monitoreo

@@ -15,7 +15,7 @@ const DEMO_NOTIFICATIONS: SimpleNotification[] = [
     id: '1',
     type: 'critical',
     title: '🚨 NIVEL CRÍTICO - Estación 1',
-    message: 'El nivel del agua ha alcanzado 3.2m, superando el umbral crítico. Evacuar zona de riesgo.',
+    message: 'En este ejemplo, la estación supera el umbral de prueba.',
     time: 'hace 5 minutos'
   },
   {
@@ -43,10 +43,11 @@ const DEMO_NOTIFICATIONS: SimpleNotification[] = [
 
 interface SimpleNotificationsPanelProps {
   isOpen: boolean;
+  onCountChange: (value: number) => void;
   onClose: () => void;
 }
 
-const SimpleNotificationsPanel: React.FC<SimpleNotificationsPanelProps> = ({ isOpen, onClose }) => {
+const SimpleNotificationsPanel: React.FC<SimpleNotificationsPanelProps> = ({ isOpen, onClose, onCountChange }) => {
   const [notifications, setNotifications] = useState(DEMO_NOTIFICATIONS);
 
   const getIcon = (type: string) => {
@@ -70,26 +71,28 @@ const SimpleNotificationsPanel: React.FC<SimpleNotificationsPanelProps> = ({ isO
   };
 
   const removeNotification = (id: string) => {
-    setNotifications(prev => prev.filter(n => n.id !== id));
+    const next = notifications.filter(n => n.id !== id);
+    setNotifications(next);
+    onCountChange(next.length);
   };
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-[1050]">
       {/* Backdrop */}
       <div className="fixed inset-0 bg-black/50" onClick={onClose} />
       
       {/* Panel */}
-      <div className="fixed right-0 top-0 h-full w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl border-l border-gray-200 dark:border-slate-700">
+      <div className="fixed right-0 top-0 h-full flex flex-col w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl border-l border-gray-200 dark:border-slate-700">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-slate-700">
           <div className="flex items-center gap-3">
             <Bell className="w-5 h-5 text-cyan-600" />
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Notificaciones</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Avisos simulados</h2>
             <span className="bg-red-500 text-white text-xs px-2 py-1 rounded-full">{notifications.length}</span>
           </div>
-          <button onClick={onClose} className="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+          <button aria-label="Cerrar avisos" onClick={onClose} className="p-2 text-gray-400 hover:text-gray-600 transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -120,7 +123,7 @@ const SimpleNotificationsPanel: React.FC<SimpleNotificationsPanelProps> = ({ isO
 
         {/* Footer */}
         <div className="p-4 border-t border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50">
-          <p className="text-xs text-gray-500 text-center">Sistema de Monitoreo Río Claro - Pucón</p>
+          <p className="text-xs text-gray-500 text-center">Simulación educativa del Río Claro</p>
         </div>
       </div>
     </div>

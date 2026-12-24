@@ -1,27 +1,13 @@
+import { itemVariants } from '../../config/motion';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Maximize2, Minimize2 } from 'lucide-react';
 import { ResponsiveContainer } from 'recharts';
-import { useDashboard } from '../../contexts/DashboardContext';
+import { useDashboard } from '../../contexts/useDashboard';
 import { getChartComponent } from '../../utils/chartUtils';
 import CustomTooltip from '../ui/CustomTooltip';
 import { TIME_RANGES } from '../../config/constants';
 import type { TimeFlowChartProps, TimeRange } from '../../types';
-
-const itemVariants = {
-  hidden: {
-    opacity: 0,
-    y: 20
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut"
-    }
-  }
-};
 
 const TimeFlowChart: React.FC<TimeFlowChartProps> = ({
   data,
@@ -42,11 +28,11 @@ const TimeFlowChart: React.FC<TimeFlowChartProps> = ({
   return (
     <motion.div
       variants={itemVariants}
-      className="bg-white dark:bg-slate-800/50 backdrop-blur-sm p-4 rounded-2xl shadow-lg border border-gray-200 dark:border-slate-700/50 col-span-1 md:col-span-2 lg:col-span-4 h-96 flex flex-col"
+      className="bg-white dark:bg-slate-800/50 backdrop-blur-sm p-2 sm:p-4 rounded-2xl shadow-lg border border-gray-200 dark:border-slate-700/50 col-span-1 md:col-span-2 lg:col-span-4 h-96 flex flex-col"
     >
-      <div className="flex justify-between items-center mb-4">
-        <h3 className="text-lg font-semibold text-gray-800 dark:text-white capitalize">
-          Monitoreo de {metric} en Tiempo Real
+      <div className="flex flex-wrap gap-2 justify-between items-center mb-4">
+        <h3 className="text-base md:text-lg font-semibold text-gray-800 dark:text-white">
+          Simulación de {metric}
           <span className="text-sm font-normal text-gray-500 dark:text-slate-400 ml-2">({unit})</span>
         </h3>
         <div className="flex items-center gap-2">
@@ -56,6 +42,7 @@ const TimeFlowChart: React.FC<TimeFlowChartProps> = ({
             position="bottom"
           >
             <button
+              aria-label="Ampliar gráfico"
               onClick={toggleFullscreen}
               className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-300"
             >
@@ -72,7 +59,7 @@ const TimeFlowChart: React.FC<TimeFlowChartProps> = ({
               >
                 <button 
                   onClick={() => setTimeRange(range)} 
-                  className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
+                  className={`px-1.5 sm:px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                     timeRange === range 
                       ? 'bg-white dark:bg-slate-700 text-cyan-600 dark:text-cyan-400 shadow' 
                       : 'text-gray-500 dark:text-slate-400 hover:bg-gray-200 dark:hover:bg-slate-800'
@@ -85,7 +72,7 @@ const TimeFlowChart: React.FC<TimeFlowChartProps> = ({
           </div>
         </div>
       </div>
-      <div className="flex-grow">
+      <div className="flex-1 min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           {getChartComponent(metric, data, unit)}
         </ResponsiveContainer>

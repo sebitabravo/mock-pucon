@@ -18,7 +18,7 @@ export type TooltipPosition = 'top' | 'bottom' | 'left' | 'right';
 // Tipos de métricas
 export interface MetricConfig {
   unit: string;
-  icon: React.ComponentType<any>;
+  icon: React.ComponentType<{ className?: string }>;
   tooltip: string;
 }
 
@@ -52,7 +52,7 @@ export interface DateRange {
 
 // Tipos de props para componentes
 export interface MetricCardProps {
-  icon: React.ComponentType<any>;
+  icon: React.ComponentType<{ className?: string }>;
   title: string;
   value: number;
   unit: string;
@@ -69,7 +69,7 @@ export interface CustomTooltipProps {
   content: string;
   children: React.ReactNode;
   position?: TooltipPosition;
-  icon?: React.ComponentType<any>;
+  icon?: React.ComponentType<{ className?: string }>;
   value?: number;
   unit?: string;
   trend?: TrendDirection;
@@ -77,22 +77,12 @@ export interface CustomTooltipProps {
 
 export interface TimeFlowChartProps {
   data: MetricDataPoint[];
-  metric: string;
-  timeRange: TimeRange;
-  setTimeRange: (range: TimeRange) => void;
+  metric: MetricType;
   unit: string;
-  isFullscreen: boolean;
-  setIsFullscreen: (fullscreen: boolean) => void;
 }
 
-export interface FullscreenChartModalProps {
+export interface FullscreenChartModalProps extends TimeFlowChartProps {
   isOpen: boolean;
-  onClose: () => void;
-  data: MetricDataPoint[];
-  metric: string;
-  timeRange: TimeRange;
-  setTimeRange: (range: TimeRange) => void;
-  unit: string;
 }
 
 // Re-exportar tipos de reportes

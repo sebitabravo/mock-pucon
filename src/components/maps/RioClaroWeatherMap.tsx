@@ -41,7 +41,6 @@ const generateStationData = (): StationData[] => {
   const now = new Date();
 
   // Simular diferentes estados de estaciones para demostrar los colores
-  const statuses: StationData['status'][] = ['operational', 'operational', 'warning', 'operational'];
   const randomStatus = () => {
     const rand = Math.random();
     if (rand < 0.7) return 'operational';
@@ -142,7 +141,7 @@ const mapTypes: MapType[] = [
     id: 'street',
     name: 'Calles',
     description: 'Mapa de calles estándar con detalles urbanos',
-    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   },
   {
@@ -272,13 +271,13 @@ const RioClaroStationsMap: React.FC = () => {
     <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-gray-200 dark:border-slate-700 overflow-hidden">
       {/* Header */}
       <div className="p-6 border-b border-gray-200 dark:border-slate-700">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-wrap items-center justify-between mb-4">
           <div>
             <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
               Mapa de Estaciones - Río Claro
             </h2>
             <p className="text-gray-600 dark:text-slate-400">
-              Monitoreo de sensores hidrológicos en tiempo real
+              Estaciones y datos simulados
             </p>
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-slate-400">
@@ -288,14 +287,14 @@ const RioClaroStationsMap: React.FC = () => {
         </div>
 
         {/* Selector de tipo de mapa */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-gray-500 dark:text-slate-400" />
             <span className="text-sm font-medium text-gray-700 dark:text-slate-300">
               Tipo de mapa:
             </span>
           </div>
-          <div className="flex bg-gray-100 dark:bg-slate-700 rounded-lg p-1">
+          <div className="flex flex-wrap bg-gray-100 dark:bg-slate-700 rounded-lg p-1">
             {mapTypes.map(mapType => (
               <button
                 key={mapType.id}
@@ -314,9 +313,9 @@ const RioClaroStationsMap: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row h-96 lg:h-[600px]">
+      <div className="flex flex-col lg:flex-row lg:h-[600px]">
         {/* Mapa */}
-        <div className="flex-1 relative">
+        <div className="h-80 lg:h-full lg:flex-1 relative">
           <MapContainer
             center={mapCenter}
             zoom={mapZoom}
@@ -339,7 +338,7 @@ const RioClaroStationsMap: React.FC = () => {
                 }}
               >
                 <Popup>
-                  <div className="p-3 min-w-[280px]">
+                  <div className="p-1 sm:p-3 sm:min-w-[260px]">
                     <div className="flex items-center gap-2 mb-3">
                       <span className="text-xl">{getStationStatusIcon(station.status)}</span>
                       <div>
@@ -400,7 +399,7 @@ const RioClaroStationsMap: React.FC = () => {
           </MapContainer>
 
           {/* Leyenda fija en el mapa - Mejorada */}
-          <div className="absolute bottom-4 left-4 z-[1000] bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-xl shadow-2xl border border-gray-200 dark:border-slate-700 p-4 max-w-sm">
+          <div className="hidden xl:block absolute bottom-6 left-4 z-[1000] bg-white/95 dark:bg-slate-800/95 backdrop-blur-md rounded-xl shadow-2xl border border-gray-200 dark:border-slate-700 p-4 max-w-sm">
             <div className="flex items-center gap-2 mb-3">
               <MapPin className="w-4 h-4 text-cyan-500" />
               <h4 className="font-semibold text-gray-800 dark:text-white text-sm">

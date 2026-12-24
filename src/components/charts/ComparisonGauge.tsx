@@ -1,23 +1,9 @@
+import { itemVariants } from '../../config/motion';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { RadialBarChart, RadialBar, PolarAngleAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { BarChart2 } from 'lucide-react';
 import CustomTooltip from '../ui/CustomTooltip';
-
-const itemVariants = {
-  hidden: {
-    opacity: 0,
-    y: 20
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut"
-    }
-  }
-};
 
 interface ComparisonGaugeProps {
   data: Record<string, { station1: number; station2: number }>;

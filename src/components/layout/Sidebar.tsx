@@ -1,6 +1,6 @@
 import React from 'react';
 import { Waves, ChevronLeft, ChevronRight, FileText } from 'lucide-react';
-import { useDashboard } from '../../contexts/DashboardContext';
+import { useDashboard } from '../../contexts/useDashboard';
 import { TEXTOS_INTERFACE } from '../../config/constants';
 import { getMetricIcon } from '../../utils/metricUtils';
 import CustomTooltip from '../ui/CustomTooltip';
@@ -31,12 +31,13 @@ const Sidebar: React.FC = () => {
               <Waves className="w-4 h-4 text-cyan-400" />
               <h4 className="font-bold text-sm text-white">Variables - Sistema de Monitoreo</h4>
             </div>
-            <p className="text-gray-300 leading-relaxed text-xs">Panel de control para monitorear las variables hidrológicas del Río Claro en Pucón. Selecciona una variable para ver datos detallados en tiempo real.</p>
+            <p className="text-gray-300 leading-relaxed text-xs">Panel de control para monitorear las variables hidrológicas del Río Claro en Pucón. Selecciona una variable para explorar datos simulados.</p>
           </div>
         </div>
 
         <div className="relative group">
           <button
+            aria-label={isAsideCollapsed ? 'Expandir panel' : 'Contraer panel'}
             onClick={() => dispatch({ type: 'TOGGLE_ASIDE' })}
             className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-300"
           >
@@ -59,6 +60,8 @@ const Sidebar: React.FC = () => {
           return (
             <div key={metric} className="relative group">
               <button 
+                aria-label={metricInfo.nombre}
+                aria-pressed={metric === selectedMetric}
                 onClick={() => handleMetricChange(metric)} 
                 className={`flex items-center ${isAsideCollapsed ? 'justify-center' : 'gap-3'} p-3 rounded-lg transition-colors duration-200 w-full ${
                   selectedMetric === metric 
@@ -95,6 +98,7 @@ const Sidebar: React.FC = () => {
       <div className="mb-6">
         <div className="relative group">
           <button
+            aria-label="Reportes"
             onClick={() => dispatch({ type: 'TOGGLE_REPORTS' })}
             className={`flex items-center ${isAsideCollapsed ? 'justify-center' : 'gap-3'} p-3 rounded-lg transition-colors duration-200 w-full ${
               showReportsPanel 
@@ -112,11 +116,10 @@ const Sidebar: React.FC = () => {
               <FileText className="w-4 h-4 text-purple-400" />
               <h4 className="font-bold text-sm text-white">Sistema de Reportes</h4>
             </div>
-            <p className="text-gray-300 text-xs mb-2">Genera reportes profesionales con análisis IA avanzado de todas las variables monitoreadas.</p>
+            <p className="text-gray-300 text-xs mb-2">Exporta datos simulados del período seleccionado.</p>
             <div className="text-xs text-purple-300">
-              • Formatos: PDF, Excel, CSV<br/>
-              • Análisis inteligente incluido<br/>
-              • Gráficos y estadísticas
+              • PDF, Excel o CSV<br/>
+              • Mínimo, promedio y máximo por estación
             </div>
           </div>
         </div>
@@ -127,7 +130,7 @@ const Sidebar: React.FC = () => {
         <div className="mt-auto hidden lg:block">
           <div className="bg-gray-100 dark:bg-slate-800/50 p-4 rounded-xl text-center mx-2">
             <p className="text-xs text-gray-500 dark:text-slate-400 mb-2">{TEXTOS_INTERFACE.dashboard.estadoSistema}</p>
-            <p className="text-sm font-bold text-green-600 dark:text-green-400">Todos los sensores operativos</p>
+            <p className="text-sm font-bold text-green-600 dark:text-green-400">Estaciones simuladas</p>
           </div>
         </div>
       )}
@@ -136,7 +139,7 @@ const Sidebar: React.FC = () => {
         <div className="mt-auto flex justify-center">
           <CustomTooltip
             title="Estado del Sistema"
-            content="Todos los sensores están operativos y funcionando correctamente"
+            content="Las estaciones de este prototipo son simuladas"
             position="right"
           >
             <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse cursor-help"></div>
